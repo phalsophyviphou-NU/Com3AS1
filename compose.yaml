@@ -13,9 +13,10 @@ postgres:
     ports:
       - "5432:5432"
     environment:
-      POSTGRESS_DB: myspringboot
-      POSTGRES_USER: myspringboot
-      POSTGRES_PASSWORD: 123
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
     healthcheck:
       test: ["CMD-SHELL", "arg"]
       interval: 5s
