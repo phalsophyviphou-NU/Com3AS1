@@ -1,0 +1,29 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/app
+      - gradle-cache:/root/.gradle
+      - build:/app/build
+      - dotgradle:/app/.gradle
+postgres:
+    image: postgres:17
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRESS_DB: myspringboot
+      POSTGRES_USER: myspringboot
+      POSTGRES_PASSWORD: 123
+    healthcheck:
+      test: ["CMD-SHELL", "arg"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+volumes:
+  gradle-cache:
+  build:
+  dotgradle:
